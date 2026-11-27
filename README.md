@@ -27,13 +27,29 @@ springdoc OpenAPI - JUnit 5 + MockMvc
 
 ## Quick start
 
-Requirements: JDK 17 and Maven 3.9+.
+You only need **JDK 17 or newer**. Maven comes with the project through the Maven Wrapper,
+so nothing else has to be installed.
 
 ```bash
 git clone https://github.com/pheww190/Smart-parking-management-inJava.git
-cd smart-parking-system
-mvn spring-boot:run
+cd Smart-parking-management-inJava
 ```
+
+macOS / Linux:
+
+```bash
+./mvnw spring-boot:run
+```
+
+Windows (PowerShell or cmd):
+
+```powershell
+.\mvnw.cmd spring-boot:run
+```
+
+Check Java first with `java -version`. If it is missing, install Temurin 17:
+`winget install EclipseAdoptium.Temurin.17.JDK` on Windows, `brew install openjdk@17` on macOS.
+An installed Maven works too: `mvn spring-boot:run`.
 
 The app starts on <http://localhost:8080> with an in-memory H2 database and one demo lot
 (`MG Road Public Parking`, 19 bays). Nothing to install.
@@ -152,14 +168,14 @@ app:
 MySQL instead of H2:
 
 ```bash
-mvn spring-boot:run -Dspring-boot.run.profiles=mysql
+./mvnw spring-boot:run -Dspring-boot.run.profiles=mysql
 # DB_USERNAME / DB_PASSWORD environment variables, database smart_parking is created if missing
 ```
 
 ## Tests
 
 ```bash
-mvn test
+./mvnw test          # Windows: .\\mvnw.cmd test
 ```
 
 - `BillingServiceTest` - grace period, per-started-hour rounding, invalid time windows.
