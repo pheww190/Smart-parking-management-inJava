@@ -175,7 +175,7 @@ MySQL instead of H2:
 ## Tests
 
 ```bash
-./mvnw test          # Windows: .\\mvnw.cmd test
+./mvnw test          # Windows: .\mvnw.cmd test
 ```
 
 - `BillingServiceTest` - grace period, per-started-hour rounding, invalid time windows.
